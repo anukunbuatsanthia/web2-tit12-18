@@ -1,50 +1,57 @@
 @extends('lyouts.app')
 
-@section('title', 'Create Product')
+@section('title', 'เพิ่มสินค้า')
 
 @section('content')
 
-    <h1>Create Product</h1>
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">02 // NEW RECORD</p>
+            <h1>เพิ่มสินค้า</h1>
+            <p class="page-description">กรอกรายละเอียดเพื่อเพิ่มข้อมูลเข้าสู่ระบบ</p>
+        </div>
+    </div>
 
     @if ($errors->any())
-        <ul>
+        <ul class="bios-alert">
             @foreach ($errors->all() as $error)
                 <li>{{ $error }}</li>
             @endforeach
         </ul>
     @endif
 
-    <form action="{{ route('products.store') }}" method="POST">
+    <form class="product-form" action="{{ route('products.store') }}" method="POST">
         @csrf
-        <label for="name">ชื่อสินค้า:</label>
-        <input id="name" type="text" name="name" value="{{ old('name') }}" required>
+        <label class="form-field" for="name">
+            ชื่อสินค้า
+            <input id="name" type="text" name="name" value="{{ old('name') }}" required>
+        </label>
 
-        <br>
+        <label class="form-field" for="price">
+            ราคา
+            <input id="price" type="number" name="price" value="{{ old('price') }}" required>
+        </label>
 
-        <label for="price">ราคา:</label>
-        <input id="price" type="number" name="price" value="{{ old('price') }}" required>
+        <label class="form-field" for="desc">
+            รายละเอียด
+            <textarea id="desc" name="desc" rows="4" required>{{ old('desc') }}</textarea>
+        </label>
 
-        <br>
+        <label class="form-field" for="image">
+            URL ภาพสินค้า
+            <input
+                id="image"
+                type="url"
+                name="image"
+                value="{{ old('image') }}"
+                placeholder="https://example.com/image.jpg"
+                required
+            >
+        </label>
 
-        <label for="desc">รายละเอียด:</label>
-        <textarea id="desc" name="desc" rows="4" cols="50" required>{{ old('desc') }}</textarea>
-
-        <br>
-
-        <label for="image">ลิ้งภาพ:</label>
-        <input
-            id="image"
-            type="url"
-            name="image"
-            value="{{ old('image') }}"
-            placeholder="https://example.com/image.jpg"
-            required
-        >
-
-        <br>
-
-        <button type="submit">บันทึก</button>
+        <div class="form-actions">
+            <button type="submit">บันทึกข้อมูล</button>
+            <a class="bios-button bios-button-secondary" href="{{ route('products.index') }}">ยกเลิก</a>
+        </div>
     </form>
-
-
 @endsection
